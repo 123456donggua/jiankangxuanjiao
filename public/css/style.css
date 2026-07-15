@@ -1,0 +1,703 @@
+/* ========================================
+   ICU 患者宣教签字系统 - 主样式
+   设计理念: 治愈之光 — 温暖、可信、专业
+   ======================================== */
+
+/* --- CSS 变量 --- */
+:root {
+  /* 主色调 — 医用蓝绿系，温暖而不冷冰 */
+  --color-primary: #1a73e8;
+  --color-primary-dark: #1557b0;
+  --color-primary-light: #e8f0fe;
+  --color-primary-glow: rgba(26, 115, 232, 0.15);
+
+  /* 辅助色 */
+  --color-accent: #059669;
+  --color-accent-light: #d1fae5;
+  --color-warm: #f59e0b;
+  --color-warm-light: #fef3c7;
+
+  /* 中性色 */
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f1f5f9;
+  --color-border: #e2e8f0;
+  --color-border-light: #f1f5f9;
+
+  /* 文字 */
+  --color-text: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-tertiary: #94a3b8;
+  --color-text-inverse: #ffffff;
+
+  /* 阴影 */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.12);
+
+  /* 圆角 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* 动画 */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 200ms;
+  --duration-normal: 400ms;
+  --duration-slow: 800ms;
+
+  /* 字体 */
+  --font-sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Noto Serif SC', 'Noto Sans SC', serif;
+}
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.7;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- 加载遮罩 --- */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s var(--ease-out);
+}
+
+.loading-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-content {
+  text-align: center;
+}
+
+.pulse-ring {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 2px solid var(--color-primary);
+  animation: pulse-ring 1.5s var(--ease-out) infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+.heart-icon {
+  margin: 0 auto 16px;
+  display: block;
+}
+
+.loading-content p {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+/* --- 容器 --- */
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 0 40px;
+  opacity: 0;
+  animation: fadeInUp 0.8s var(--ease-out) forwards;
+  animation-delay: 0.3s;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 头部 --- */
+.header {
+  position: relative;
+  padding: 48px 24px 36px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.header-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(165deg, var(--color-primary) 0%, #0d47a1 100%);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  z-index: 0;
+}
+
+.header-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(255,255,255,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 50%);
+  border-radius: inherit;
+}
+
+.header-content {
+  position: relative;
+  z-index: 1;
+  color: var(--color-text-inverse);
+}
+
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  margin-bottom: 16px;
+}
+
+.header-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.header-subtitle {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  font-weight: 300;
+  letter-spacing: 0.3px;
+}
+
+/* --- 主内容 --- */
+.main {
+  padding: 0 20px;
+}
+
+/* --- 区域标题通用 --- */
+.section-header {
+  margin-bottom: 20px;
+}
+
+.section-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: var(--color-primary-light);
+  border-radius: var(--radius-sm);
+  color: var(--color-primary);
+  margin-bottom: 8px;
+}
+
+.section-header h2 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 4px;
+}
+
+.section-desc {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+/* --- 宣教内容 --- */
+.education-section {
+  margin-top: -12px;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+  position: relative;
+  z-index: 2;
+}
+
+.education-content {
+  line-height: 1.9;
+}
+
+.education-content .edu-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--color-text-secondary);
+  background: var(--color-surface-hover);
+  border-radius: var(--radius-md);
+  border: 2px dashed var(--color-border);
+}
+
+.education-content .edu-empty svg {
+  margin-bottom: 12px;
+  opacity: 0.4;
+}
+
+.education-content .edu-empty p {
+  font-size: 0.9rem;
+}
+
+.education-content .edu-item {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.education-content .edu-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.education-content .edu-item-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--color-primary-dark);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.education-content .edu-item-title::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+.education-content .edu-item-text {
+  font-size: 0.88rem;
+  color: var(--color-text-secondary);
+  padding-left: 14px;
+}
+
+/* --- 签字区域 --- */
+.signature-section {
+  margin-top: 24px;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+}
+
+/* --- 签字块 --- */
+.signature-block {
+  margin-bottom: 24px;
+}
+
+.signature-block:last-of-type {
+  margin-bottom: 0;
+}
+
+.signature-label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.signature-label-text {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--color-text);
+}
+
+.signature-required {
+  font-size: 0.72rem;
+  color: #ef4444;
+  background: #fef2f2;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.signature-tag {
+  font-size: 0.72rem;
+  color: var(--color-accent);
+  background: var(--color-accent-light);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.relationship-input-wrapper {
+  flex: 1;
+  min-width: 140px;
+}
+
+.relationship-input {
+  width: 100%;
+  padding: 6px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-text);
+  outline: none;
+  transition: all var(--duration-fast) var(--ease-out);
+  background: var(--color-surface);
+}
+
+.relationship-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-glow);
+}
+
+.relationship-input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+/* --- Canvas 容器 --- */
+.signature-canvas-wrapper {
+  position: relative;
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: crosshair;
+  transition: all var(--duration-fast) var(--ease-out);
+  background: #ffffff;
+  touch-action: none;
+}
+
+.signature-canvas-wrapper.active {
+  border-color: var(--color-primary);
+  border-style: solid;
+  box-shadow: 0 0 0 3px var(--color-primary-glow);
+}
+
+.signature-canvas-wrapper.signed {
+  border-color: var(--color-accent);
+  border-style: solid;
+}
+
+.signature-canvas {
+  display: block;
+  width: 100%;
+  height: 220px;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.signature-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--color-text-tertiary);
+  pointer-events: none;
+  transition: opacity var(--duration-normal) var(--ease-out);
+}
+
+.signature-placeholder.hidden {
+  opacity: 0;
+}
+
+.signature-placeholder p {
+  font-size: 0.85rem;
+}
+
+/* --- Canvas 工具栏 --- */
+.canvas-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 12px;
+  border-top: 1px solid var(--color-border-light);
+  background: var(--color-bg);
+}
+
+/* --- 按钮 --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  box-shadow: 0 4px 14px rgba(26, 115, 232, 0.35);
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-dark);
+  box-shadow: 0 6px 20px rgba(26, 115, 232, 0.45);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  box-shadow: 0 2px 8px rgba(26, 115, 232, 0.3);
+  transform: translateY(0);
+}
+
+.btn-large {
+  width: 100%;
+  padding: 16px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  letter-spacing: 1px;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+
+.btn-ghost:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+.btn-sm {
+  padding: 4px 10px;
+  font-size: 0.78rem;
+}
+
+.btn-danger {
+  background: #ef4444;
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #dc2626;
+}
+
+.btn-danger-outline {
+  background: transparent;
+  color: #ef4444;
+  border: 1px solid #ef4444;
+}
+
+.btn-danger-outline:hover {
+  background: #fef2f2;
+}
+
+.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* --- 提交区 --- */
+.submit-area {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border-light);
+}
+
+.submit-area .btn-primary .btn-icon {
+  display: inline-flex;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.submit-area .btn-primary:hover .btn-icon {
+  transform: translateX(3px);
+}
+
+/* --- 模态框 --- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.3s var(--ease-out);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-overlay.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px 24px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow-xl);
+  animation: modalIn 0.4s var(--ease-out);
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.9) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.success-icon {
+  margin-bottom: 16px;
+}
+
+.success-circle {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: circleDraw 0.8s var(--ease-out) 0.2s forwards;
+}
+
+.success-check {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: checkDraw 0.4s var(--ease-out) 0.8s forwards;
+}
+
+@keyframes circleDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes checkDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+.modal-content h2 {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+
+.modal-content p {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 6px;
+}
+
+.record-id-text {
+  font-size: 0.75rem !important;
+  color: var(--color-text-tertiary) !important;
+  margin: 12px 0 16px !important;
+  padding: 8px;
+  background: var(--color-surface-hover);
+  border-radius: var(--radius-sm);
+}
+
+#record-id-display {
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: var(--color-text);
+  font-weight: 500;
+  word-break: break-all;
+}
+
+.modal-content .btn {
+  margin-top: 8px;
+  min-width: 120px;
+}
+
+/* --- 页脚 --- */
+.footer {
+  margin-top: 32px;
+  padding: 0 20px;
+}
+
+.footer-inner {
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid var(--color-border-light);
+}
+
+.footer-inner p {
+  font-size: 0.75rem;
+  color: var(--color-text-tertiary);
+  line-height: 1.6;
+}
+
+.footer-meta {
+  font-size: 0.7rem !important;
+}
+
+/* --- 响应式 --- */
+@media (max-width: 480px) {
+  .header { padding: 36px 16px 28px; }
+  .main { padding: 0 12px; }
+  .education-section,
+  .signature-section { padding: 20px 16px; }
+  .signature-canvas { height: 180px; }
+  .relationship-input-wrapper { min-width: 100px; }
+  .modal-content { padding: 24px 20px; }
+}
+
+/* --- 错误 / 禁用状态 --- */
+.signature-canvas-wrapper.error {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+  animation: shake 0.4s var(--ease-out);
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* --- 过渡动画 --- */
+.signature-canvas-wrapper,
+.canvas-toolbar {
+  transition: all var(--duration-fast) var(--ease-out);
+}
